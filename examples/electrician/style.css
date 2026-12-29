@@ -1,0 +1,26 @@
+@font-face { font-family: "Archivo"; src: url("archivo.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+* { box-sizing: border-box; margin: 0; }
+body { background: #0c1f1a; color: #f3ead9; font: 450 1.125rem/1.5 "Archivo", Arial, sans-serif; }
+a { color: inherit; text-underline-offset: .2em; } :focus-visible { outline: 3px solid #f0b75c; outline-offset: 3px; }
+.note { padding: .5rem 1rem; background: #07130f; text-align: center; font-size: .95rem; }
+.hero { position: relative; display: grid; min-height: calc(100svh - 2.4rem); overflow: hidden; }
+.hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 100% 60%; }
+.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #0a1c17e6, #0a1c1799 34%, #0a1c1700 62%); }
+.hero > :not(img) { position: relative; z-index: 1; }
+header { display: flex; align-items: baseline; gap: 1.5rem; padding: 1.6rem clamp(1.25rem, 4vw, 4rem); align-self: start; }
+header b { font-size: 1.35rem; font-weight: 700; letter-spacing: -.02em; } header a { margin-left: auto; font-weight: 600; }
+.say { grid-row: 2; align-self: end; max-width: 37rem; padding: 2rem clamp(1.25rem, 4vw, 4rem) clamp(2.5rem, 7vh, 5rem); }
+h1 { font-size: clamp(2.6rem, 5.2vw, 4.7rem); font-weight: 600; line-height: .98; letter-spacing: -.045em; text-wrap: balance; }
+.say p { margin: 1.4rem 0 1.8rem; max-width: 25rem; font-size: 1.2rem; }
+.call { display: inline-block; padding: 1rem 1.6rem; background: #f0b75c; color: #14100a; font-size: 1.35rem; font-weight: 700; letter-spacing: -.01em; text-decoration: none; border-radius: 3px; }
+.call:hover { background: #ffd085; }
+small { display: block; margin-top: 1rem; font-size: 1rem; }
+.work { padding: clamp(4rem, 9vw, 8rem) clamp(1.25rem, 4vw, 4rem); max-width: 84rem; margin: auto; }
+h2 { font-size: clamp(2rem, 3.6vw, 3.2rem); font-weight: 600; letter-spacing: -.04em; line-height: 1; margin-bottom: 2.5rem; }
+dl div { display: grid; grid-template-columns: 1.1fr 1.4fr auto; gap: .25rem 2rem; align-items: baseline; padding: 1.3rem 0; border-top: 1px solid #3a5149; }
+dt { font-size: 1.6rem; font-weight: 600; letter-spacing: -.03em; } .p { color: #f0b75c; font-size: 1.35rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.work > p { margin-top: 2.5rem; max-width: 34rem; font-size: 1.25rem; }
+@media (max-width: 700px) {
+  header span { display: none; } dl div { grid-template-columns: 1fr auto; } dl dd:not(.p) { grid-row: 2; }
+  .hero img { object-position: 64% 100%; height: 62%; } .hero::after { background: linear-gradient(#0a1c1766, #0a1c1700 25%, #0c1f1a 60%); }
+}

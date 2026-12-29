@@ -1,128 +1,162 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Michael R. | Websites and AI tools for small businesses in Ireland</title>
-<meta name="description" content="Michael (Mykhailo) R., a software development student in Ireland. Fast websites, local SEO audits and AI enquiry assistants for small businesses.">
-<meta property="og:title" content="Michael R. | Websites and AI tools for small businesses in Ireland">
-<meta property="og:description" content="Fast websites, local SEO audits and AI enquiry assistants. Build a quote in 30 seconds.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%9B%A0%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://michael-calendar-a5d69-default-rtdb.europe-west1.firebasedatabase.app https://api.web3forms.com; base-uri 'none'; form-action 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Redkin | Web design and development</title>
+  <meta name="description" content="Websites designed, written, built and launched for one fixed price. See two projects before and after.">
+  <link rel="canonical" href="https://michaelredkino.github.io/Personal_Service_Website/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://michaelredkino.github.io/Personal_Service_Website/">
+  <meta property="og:title" content="Websites worth stopping for">
+  <meta property="og:description" content="Designed, written, built and launched for one fixed price.">
+  <meta property="og:image" content="https://michaelredkino.github.io/Personal_Service_Website/images/share.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#070328">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/caps.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/text.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "Redkin",
+    "description": "Web design and development",
+    "url": "https://michaelredkino.github.io/Personal_Service_Website/",
+    "image": "https://michaelredkino.github.io/Personal_Service_Website/images/share.png",
+    "email": "michaelredkin08@gmail.com",
+    "address": { "@type": "PostalAddress", "addressLocality": "Sligo", "addressCountry": "IE" }
+  }
+  </script>
 </head>
 <body>
-<header class="top"><div class="wrap">
-  <a class="brand" href="#top">Michael R.</a>
-  <nav aria-label="Main">
-    <a class="hide-sm" href="#work">Work</a>
-    <a class="hide-sm" href="#process">Process</a>
-    <a class="hide-sm" href="#availability">Availability</a>
-    <a href="#contact">Contact</a>
-    <button id="theme" type="button" aria-label="Switch light or dark theme">◐</button>
-  </nav>
-</div></header>
+<a class="skip" href="#main">Skip to content</a>
 
-<main id="top" class="wrap">
-  <div class="hero">
-    <div>
-      <div class="status"><span class="dot" id="dot" aria-hidden="true"></span><span id="status-text">Open for new projects</span></div>
-      <h1>A website that makes it easy for customers to call you.</h1>
-      <p class="lead">I’m Michael (Mykhailo), a software development student in Ireland. I build fast, clear websites and simple AI assistants for small businesses, and I explain everything in plain English.</p>
-      <div class="btns">
-        <a class="btn primary" href="#contact">Send an enquiry</a>
-        <a class="btn" href="#work">See my work</a>
+<header id="header">
+  <a class="name" href="#main">Redkin</a>
+  <nav aria-label="Main"><a href="#work">Work</a><a href="#prices">Prices</a><a href="#dates">Dates</a><a class="key" href="#contact">Contact</a></nav>
+</header>
+
+<main id="main">
+
+  <!-- 1. The picture. rain.js makes it move, the still one shows until then -->
+  <section class="hero" id="hero">
+    <picture>
+      <source media="(orientation: portrait)" srcset="images/night-tall.webp">
+      <img src="images/night.webp" width="2400" height="1350" alt="Violet fuchsia flowers hanging in the rain at night, with blurred lights behind them." fetchpriority="high">
+    </picture>
+    <canvas id="rain" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <div class="say" id="say">
+        <h1>Websites worth stopping&nbsp;for</h1>
+        <p class="lead">Designed, written, built and launched for one fixed price, agreed in writing before work starts.</p>
+        <p class="act"><a class="btn" href="#contact">Start a project</a> <a href="#work">See the work</a></p>
       </div>
     </div>
-    <div class="quote">
-      <h2>Build your quote</h2>
-      <p class="note">Tick what you need. Prices are starting points, and I confirm the final price before any work begins.</p>
-      <div id="opts"></div>
-      <div class="total"><span>Estimated total</span><output id="total" for="opts">€0</output></div>
-          <p class="note" style="margin: 0.5rem 0 1.2rem; font-style: italic; opacity: 0.85;">
-            * Final price and timeline are negotiable depending on the amount of work.
-          </p>
-    
-          <a class="btn primary" href="#contact">Send this quote</a>
-    </div>
-  </div>
-
-  <section id="work">
-    <h2>Work in progress</h2>
-    <p class="lead">I’m early in my career, so I show what I’m building and what isn’t finished yet.</p>
-    <article class="card">
-      <h3>AI note assistant</h3>
-      <p>A small assistant that sits in a window beside your browser. Highlight a line on any page, such as a Wikipedia article, and it saves the line and files it into organised notes.</p>
-      <span class="tag wip">In progress</span><span class="tag">AI</span><span class="tag">Notes</span>
-      <p class="note" style="margin-top:.8rem"><a href="https://github.com/MichaelRedkinO" rel="noopener">See the code on GitHub</a></p>
-    </article>
-    <h3 style="margin-top:3rem">What an upgrade looks like</h3>
-    <p class="lead">Drag the bar to compare.</p>
-    <div class="ba" id="ba">
-      <div class="layer after"><b>Murphy &amp; Sons Plumbing</b><span>Fast call-outs across the county. Free quote in 24 hours.</span><i>Call for a free quote</i></div>
-      <div class="layer before"><b>WELCOME TO OUR WEBSITE!!!</b><span>Murphy &amp; Sons Plumbing, since 1998</span><small>Click here to contact us | Our services | Page 2</small></div>
-      <span class="lab l">Before</span><span class="lab r">After</span>
-      <div class="bar"></div>
-      <input type="range" min="0" max="100" value="50" aria-label="Compare the old website with the improved website">
-    </div>
-    <p class="note" style="margin-top:.7rem">Made-up business, shown as an example. It is not a real client.</p>
+    <div class="wrap foot"><span id="status">Open for new projects</span><button id="pause" type="button" aria-pressed="false" hidden>Stop the rain</button></div>
   </section>
 
-  <section id="process">
-    <h2>How a project works</h2>
+  <!-- 2. Before and after -->
+  <section id="work" class="block">
+    <div class="wrap">
+      <h2>Before and after</h2>
+      <p class="lead">Two concept projects. The businesses are invented, the new sites are real, so drag the line and then open them.</p>
+      <div class="tabs" id="tabs" hidden></div>
+      <div class="case" id="electrician">
+        <div class="ba">
+          <img src="images/electrician-after.webp" width="1440" height="900" alt="After: two brass switches in window light, the headline “The switch works. The light doesn’t.” and a large call button." loading="lazy">
+          <span class="tag r" aria-hidden="true">After</span>
+          <div class="old"><img src="images/electrician-before.webp" width="1440" height="900" alt="Before: a grey and blue page from 2013 with ten menu links, long paragraphs and no phone number." loading="lazy"><span class="tag l" aria-hidden="true">Before</span></div>
+          <i class="edge"></i>
+          <input type="range" min="0" max="100" value="3" step="0.1" aria-label="Hale &amp; Torrin, electricians: slide between the old website and the new one">
+        </div>
+        <div class="notes">
+          <h3>Hale &amp; Torrin, electricians</h3>
+          <p><b>Before.</b> The phone number is two clicks away, behind a form that promises a reply “in due course”.</p>
+          <p><b>After.</b> The number is the biggest button on the page, and prices are one scroll down.</p>
+          <a class="btn" href="examples/electrician/index.html">Open the new site</a>
+        </div>
+      </div>
+      <div class="case" id="guesthouse">
+        <div class="ba">
+          <img src="images/guesthouse-after.webp" width="1440" height="900" alt="After: a window with linen curtains facing the sea, the headline “All nine look at the sea.” and a date picker." loading="lazy">
+          <span class="tag r" aria-hidden="true">After</span>
+          <div class="old"><img src="images/guesthouse-before.webp" width="1440" height="900" alt="Before: a cream page on a patterned background with bevelled buttons and a visitor counter." loading="lazy"><span class="tag l" aria-hidden="true">Before</span></div>
+          <i class="edge"></i>
+          <input type="range" min="0" max="100" value="3" step="0.1" aria-label="Nine Windows, guesthouse: slide between the old website and the new one">
+        </div>
+        <div class="notes">
+          <h3>Nine Windows, guesthouse</h3>
+          <p><b>Before.</b> To check a date you print a form, fill it in and post it with a deposit.</p>
+          <p><b>After.</b> You pick your dates on the first screen, next to the view you’re paying for.</p>
+          <a class="btn" href="examples/guesthouse/index.html">Open the new site</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Prices -->
+  <section id="prices" class="bold"><div class="wrap">
+    <h2>What it costs</h2>
+    <p class="lead">Tick what you need. These are starting points, and you get one fixed price in writing before work starts.</p>
+    <div id="services"></div>
+    <div class="total"><output id="total" for="services">Nothing ticked yet</output><a class="btn" href="#contact">Add to my enquiry</a></div>
+    <noscript><p>Email michaelredkin08@gmail.com.</p></noscript>
+  </div></section>
+
+  <!-- 4. How it goes, and when -->
+  <section id="dates" class="wrap block">
+    <h2>How it goes</h2>
     <ol class="steps">
-      <li><b>You tell me what’s wrong</b><span>A short message about your business and what you want customers to do.</span></li>
-      <li><b>I send a fixed price</b><span>Written, with what’s included and when it will be ready. No surprises.</span></li>
-      <li><b>I build, you review</b><span>You see it before it goes live and ask for changes until you’re happy.</span></li>
+      <li><h3>You send a message</h3><p>What you do, who it’s for, and what people should do on the site.</p></li>
+      <li><h3>I send one fixed price</h3><p>In writing, with what’s included and the date it will be ready.</p></li>
+      <li><h3>You check it, then it goes live</h3><p>You try it on your own phone first. The domain is in your name.</p></li>
     </ol>
-    <h3 style="margin-top:3rem">Common questions</h3>
-    <details><summary>Do I pay before work starts?</summary><p>We agree the price in writing first. Payment terms are confirmed in the quote, so you know exactly what to expect.</p></details>
-    <details><summary>Will I be able to edit the site myself?</summary><p>Yes, if you want that. I can set it up so you change text and photos without touching code, or I can handle updates for you.</p></details>
-    <details><summary>What is an AI enquiry assistant?</summary><p>A chat box on your site that answers common questions, like opening hours and prices, and passes real enquiries to you by email.</p></details>
-    <details><summary>Why work with a student?</summary><p>I’m building my portfolio, so I take on a limited number of projects and give each one proper attention. I also explain things clearly instead of using jargon.</p></details>
+    <h3 class="when">When I can start</h3>
+    <p id="cal-words">Checking the calendar…</p>
+    <div class="months" id="months" aria-hidden="true"></div>
+    <p class="legend" id="legend" aria-hidden="true"><span><i class="day"></i>Open</span><span><i class="day busy"></i>Small work only</span><span><i class="day full"></i>Booked</span><span><i class="day away"></i>Away</span></p>
   </section>
 
-  <section id="availability">
-    <h2>Availability</h2>
-    <p class="lead">This calendar updates live, so you can see when I can start.</p>
-    <p class="msg" id="cal-msg" role="status"></p>
-    <div class="months" id="months"></div>
-    <div class="legend">
-      <span><i style="background:var(--open)"></i>Open</span>
-      <span><i style="background:var(--busy)"></i>Busy, small work only</span>
-      <span><i style="background:var(--full)"></i>Fully booked</span>
-      <span><i style="background:var(--away)"></i>Away</span>
+  <!-- 5. Questions -->
+  <section class="wrap block faq">
+    <h2>Fair questions</h2>
+    <div>
+    <details><summary>Do I pay before work starts?</summary><p>Half before I start, half when the site is finished and before it goes live. Both amounts are in the written quote.</p></details>
+    <details><summary>Who owns the website?</summary><p>You do. The domain is registered in your name, and once it’s paid for you can take the files to anyone.</p></details>
+    <details><summary>Can I change the text myself?</summary><p>Yes, but tell me before I quote, because the site is built differently. Otherwise send me the change and I’ll do it.</p></details>
+    <details><summary>What is an AI enquiry assistant?</summary><p>A chat box that answers the questions you’re tired of, like opening hours and prices, and passes real enquiries to you. It says that it’s an AI, and price questions go to you unless you give it a price list.</p></details>
+    <details><summary>Who does the work?</summary><p>I do. You talk to the person who designs and builds your site, from the first message to launch day.</p></details>
     </div>
   </section>
 
-  <section id="contact">
-    <h2>Send an enquiry</h2>
-    <p class="lead">Tell me about your business and what isn’t working. I reply within one working day.</p>
-    <form id="form">
-      <label>Your name<input type="text" id="f-name" required autocomplete="name"></label>
-      <label>Business name<input type="text" id="f-biz" autocomplete="organization"></label>
-      <label>Your email<input type="email" id="f-email" required autocomplete="email"></label>
-      <label>What would you like help with?<textarea id="f-msg" rows="4" required></textarea></label>
-      <button class="btn primary" type="submit">Open in my email app</button>
-      <p class="msg" id="toast" role="status"></p>
-    </form>
-    <p class="note">This opens a ready-written email, so nothing is sent until you press send.</p>
-    <p class="mail">Or email me directly: <a id="mail" href="#"></a></p>
-    <div class="btns">
-      <button class="btn" type="button" id="copy">Copy email address</button>
-      <a class="btn" href="https://www.linkedin.com/in/michael-redkin-342b213b6" rel="noopener">LinkedIn</a>
-      <a class="btn" href="https://github.com/MichaelRedkinO" rel="noopener">GitHub</a>
+  <!-- 6. Contact -->
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <div>
+        <h2>Start a project</h2>
+        <p class="lead">Tell me what you do and what the site has to achieve. I reply within one working day.</p>
+        <p class="mail"><a id="mail" href="mailto:michaelredkin08@gmail.com">michaelredkin08@gmail.com</a></p>
+        <p class="ways"><button id="copy" type="button">Copy email address</button> <a href="https://www.linkedin.com/in/michael-redkin-342b213b6">LinkedIn</a></p>
+      </div>
+      <form id="form">
+        <div id="summary" hidden><b>I’ll include this with your message</b><ul id="summary-list"></ul></div>
+        <label class="field">Your name<input id="f-name" type="text" autocomplete="name" maxlength="80" required></label>
+        <label class="field">Your email<input id="f-email" type="email" autocomplete="email" maxlength="120" required></label>
+        <label class="field">What are you working on?<textarea id="f-msg" rows="4" maxlength="3000" required></textarea></label>
+        <label class="trap" aria-hidden="true">Website<input id="f-site" type="text" tabindex="-1" autocomplete="off"></label>
+        <button class="btn" id="send" type="submit">Open in my email app</button>
+        <p class="small" id="send-note">This writes the email for you. Nothing is sent until you press send.</p>
+        <p class="small" id="toast" role="status"></p>
+      </form>
     </div>
   </section>
 </main>
-<footer>
-  <div class="wrap">
-    © <span id="yr"></span> Michael (Mykhailo) R. Based in Ireland. 
-    · <a href="terms.html" style="color:var(--muted); text-decoration: underline;">Terms &amp; Privacy</a>
-  </div>
-</footer>
-<script type="module" src="app.js"></script>
+
+<footer><div class="wrap"><p>© <span id="year">2026</span> Redkin, Sligo, Ireland</p><p><a href="terms.html">Terms</a> <a href="privacy.html">Privacy</a></p></div></footer>
 </body>
 </html>

@@ -1,0 +1,13 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "availability": {
+      ".read": true,
+      ".write": "auth != null && auth.uid === 'PASTE_YOUR_USER_ID'",
+      "$day": {
+        ".validate": "$day.matches(/^20[0-9][0-9]-[01][0-9]-[0-3][0-9]$/) && newData.isString() && (newData.val() === 'busy' || newData.val() === 'full' || newData.val() === 'away')"
+      }
+    }
+  }
+}
