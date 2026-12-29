@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://michaelredkino.github.io/Personal_Service_Website/sitemap.xml

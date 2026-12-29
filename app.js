@@ -1,83 +1,165 @@
-import { firebaseConfig, configured } from "./firebase-config.js";
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
-import { renderCalendar, todayKey } from "./calendar.js";
-
-/* EDIT HERE: your email and prices */
-const EMAIL = "michaelredkin08@gmail.com";
-const SERVICES = [
-  {id: "site", name: "Fast website", desc: "Clear, mobile-friendly, easy to contact.", price: 400, time: "1-2 weeks"},
-  {id: "seo", name: "Local SEO audit", desc: "Why nearby customers can’t find you, and the fix.", price: 150, time: "3-5 days"},
-  {id: "ai", name: "AI enquiry assistant", desc: "Answers common questions, passes enquiries to you.", price: 300, time: "1 week"},
-  {id: "custom", name: "Custom request", desc: "Have a specific idea? Let's discuss a custom solution.", price: 0, time: "TBD"}
-];
+import { EMAIL, FORM_KEY, SERVICES } from "./config.js";
+import { firebaseConfig } from "./firebase-config.js";
+import { renderCalendar, describe, todayKey } from "./calendar.js";
 
 const $ = id => document.getElementById(id);
-const eur = n => "€" + n.toLocaleString("en-IE");
+const euro = n => "€" + n.toLocaleString("en-IE");
+const make = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
 
-/* quote builder */
-const opts = $("opts");
-SERVICES.forEach(s => opts.insertAdjacentHTML("beforeend",
-  `<label class="opt">
-    <input type="checkbox" value="${s.id}">
-    <span>
-      <b>${s.name} <small style="color:var(--accent); font-weight:400">(${s.time})</small></b>
-      <small>${s.desc}</small>
-    </span>
-    <span class="pr">${s.price > 0 ? 'from ' + eur(s.price) : 'Discuss'}</span>
-  </label>`));
+/* 1. The picture. rain.js draws it in a worker, after the page has loaded. Without it the still picture stays. */
+function night() {
+  const canvas = $("rain");
+  if (!canvas.transferControlToOffscreen || !window.Worker) return;
+  const page = () => ({ width: canvas.clientWidth, height: canvas.clientHeight, dpr: devicePixelRatio || 1 });
+  // Nothing moves for people who asked their system for less motion. The still picture is enough.
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const rain = new Worker("rain.js"), off = canvas.transferControlToOffscreen();
+  let play = true;
+  rain.onmessage = ({ data }) => {
+    if (data === "ready") { canvas.classList.add("on"); $("pause").hidden = false; }
+    if (data === "off") canvas.classList.remove("on");
+    if (data !== "ready") $("pause").hidden = true;
+  };
+  rain.postMessage({ canvas: off, page: page(), play }, [off]);
 
-const picked = () => SERVICES.filter(s => opts.querySelector(`input[value="${s.id}"]`).checked);
-const update = () => { $("total").textContent = eur(picked().reduce((a, s) => a + s.price, 0)); };
-opts.addEventListener("change", update); update();
+  new ResizeObserver(() => rain.postMessage({ page: page() })).observe(canvas);
+  new IntersectionObserver(([e]) => rain.postMessage({ visible: e.isIntersecting })).observe(canvas);
+  $("hero").addEventListener("pointermove", e => {
+    if (e.pointerType !== "touch") rain.postMessage({ point: [e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1] });
+  });
+  $("pause").addEventListener("click", () => {
+    play = !play;
+    rain.postMessage({ play });
+    $("pause").setAttribute("aria-pressed", !play);
+    $("pause").textContent = play ? "Stop the rain" : "Let it rain";
+  });
+}
+addEventListener("load", () => (window.requestIdleCallback || setTimeout)(night));
+new IntersectionObserver(([e]) => $("header").classList.toggle("solid", !e.isIntersecting), { rootMargin: "-80px 0px 0px 0px" }).observe($("say"));
 
-/* live availability from Firebase (read only) */
-const months = $("months");
-let map = {};
-const draw = () => {
-  renderCalendar(months, map);
-  const cur = map[todayKey()];
-  const text = {busy: "Busy, but taking small projects", full: "Fully booked right now", away: "Away at the moment"}[cur] || "Open for new projects";
-  $("status-text").textContent = text;
-  $("dot").style.background = cur ? `var(--${cur})` : "var(--open)";
-};
-draw();
-if (configured) {
-  const db = getDatabase(initializeApp(firebaseConfig));
-  onValue(ref(db, "availability"), snap => { map = snap.val() || {}; $("cal-msg").textContent = ""; draw(); },
-    () => { $("cal-msg").textContent = "Live availability is unavailable right now. Please just ask me."; });
-} else {
-  $("cal-msg").textContent = "Calendar not connected yet.";
+/* 2. Before and after: one slider per business, the names above work as tabs. */
+const cases = [...document.querySelectorAll(".case")];
+for (const box of document.querySelectorAll(".ba")) {
+  const range = box.querySelector("input");
+  const move = () => box.style.setProperty("--pos", range.value + "%");
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) range.value = 50;
+  range.addEventListener("input", () => { box.classList.add("held"); move(); });
+  move();
+}
+// The light wipes across once when a pair first comes into view.
+const wipe = new IntersectionObserver(list => list.forEach(e => { if (e.isIntersecting) { e.target.classList.add("seen"); wipe.unobserve(e.target); } }), { threshold: 0.35 });
+document.querySelectorAll(".ba").forEach(b => wipe.observe(b));
+
+const show = id => cases.forEach(c => {
+  c.hidden = c.id !== id;
+  const tab = $("tab-" + c.id);
+  tab.setAttribute("aria-selected", c.id === id);
+  tab.tabIndex = c.id === id ? 0 : -1;
+});
+$("tabs").setAttribute("role", "tablist");
+$("tabs").setAttribute("aria-label", "Choose a business");
+$("tabs").append(...cases.map(c => {
+  c.setAttribute("role", "tabpanel");
+  c.setAttribute("aria-labelledby", "tab-" + c.id);
+  const tab = make("button", { type: "button", id: "tab-" + c.id, textContent: c.id[0].toUpperCase() + c.id.slice(1) });
+  tab.setAttribute("role", "tab");
+  tab.setAttribute("aria-controls", c.id);
+  tab.addEventListener("click", () => show(c.id));
+  return tab;
+}));
+$("tabs").addEventListener("keydown", e => {
+  const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+  if (!step) return;
+  const tabs = [...$("tabs").children], next = tabs[(tabs.indexOf(document.activeElement) + step + tabs.length) % tabs.length];
+  next.click(); next.focus();
+});
+$("tabs").hidden = false;
+show(cases[0].id);
+
+/* 3. Prices */
+$("services").append(...SERVICES.map(s => make("label", { className: "service" },
+  make("input", { type: "checkbox", value: s.id }),
+  make("b", { textContent: s.name }),
+  make("span", { className: "desc", textContent: s.desc }),
+  make("span", { className: "time", textContent: s.time }),
+  make("span", { className: "price", textContent: s.price ? "from " + euro(s.price) : "ask me" }))));
+const picked = () => SERVICES.filter(s => $("services").querySelector(`[value="${s.id}"]`).checked);
+
+function totalText() {
+  const list = picked(), sum = list.reduce((a, s) => a + s.price, 0);
+  if (!list.length) return "Nothing ticked yet";
+  if (!sum) return "I’ll price it for you";
+  return "From " + euro(sum) + (list.some(s => !s.price) ? ", plus the extra" : "");
+}
+$("services").addEventListener("change", () => {
+  $("total").textContent = totalText();
+  $("summary").hidden = !picked().length;
+  $("summary-list").replaceChildren(...(picked().length ? [make("li", { textContent: picked().map(s => s.name).join(", ") + ` (${totalText()})` })] : []));
+});
+
+/* 4. Availability. One small request, no Google code on the page. */
+let days = {};
+function drawDays() {
+  renderCalendar($("months"), days);
+  $("cal-words").textContent = describe(days);
+  $("status").textContent = { busy: "Taking small jobs only right now", full: "Booked today, taking later dates", away: "Away today, replies may be slower" }[days[todayKey()]] || "Open for new projects";
+}
+async function loadDays() {
+  try {
+    const res = await fetch(firebaseConfig.databaseURL + "/availability.json", { signal: AbortSignal.timeout(6000) });
+    if (!res.ok) throw new Error(res.status);
+    days = (await res.json()) || {};
+    drawDays();
+  } catch {
+    $("cal-words").textContent = "The live calendar didn’t load. Ask me about dates in your message and I’ll tell you.";
+    $("months").hidden = $("legend").hidden = true;
+  }
+}
+drawDays();
+loadDays();
+
+/* 5. Enquiry */
+$("mail").textContent = EMAIL;
+$("mail").href = "mailto:" + EMAIL;
+if (FORM_KEY) {
+  $("send").textContent = "Send enquiry";
+  $("send-note").textContent = "I’ll reply to the email address you give here.";
 }
 
-/* before / after */
-const ba = $("ba");
-ba.querySelector("input").addEventListener("input", e => ba.style.setProperty("--pos", e.target.value + "%"));
-
-/* contact */
-$("mail").textContent = EMAIL; $("mail").href = "mailto:" + EMAIL;
-$("form").addEventListener("submit", e => {
+$("form").addEventListener("submit", async e => {
   e.preventDefault();
-  const sel = picked();
-  const lines = ["Hi Michael,", "", $("f-msg").value.trim(), "",
-    "Name: " + $("f-name").value.trim(),
-    "Business: " + ($("f-biz").value.trim() || "n/a"),
-    "Email: " + $("f-email").value.trim()];
-  if (sel.length) lines.push("", "Services I’m interested in: " + sel.map(s => s.name).join(", ") + " (estimate " + $("total").textContent + ")");
-  location.href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent("Enquiry from " + $("f-name").value.trim()) + "&body=" + encodeURIComponent(lines.join("\n"));
-  $("toast").textContent = "Your email app should open now. If it doesn’t, copy my address below and write to me directly.";
+  if ($("f-site").value) return;                       // a hidden box only bots fill in
+  const name = $("f-name").value.trim(), email = $("f-email").value.trim();
+  const extra = [...$("summary-list").children].map(li => "Interested in: " + li.textContent);
+  const body = [$("f-msg").value.trim(), "", "Name: " + name, "Email: " + email, ...extra].join("\n");
+  const subject = "New project: " + name;
+
+  if (!FORM_KEY) {
+    location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent("Hi,\n\n" + body)}`;
+    $("toast").textContent = "Your email app should be open now. If nothing happened, copy my address and write to me there.";
+    return;
+  }
+  $("send").disabled = true;
+  $("toast").textContent = "Sending…";
+  try {
+    const res = await fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({ access_key: FORM_KEY, subject, name, email, message: body })
+    });
+    if (!res.ok) throw new Error(res.status);
+    $("form").reset();
+    $("toast").textContent = "Enquiry sent. I’ll reply within one working day.";
+  } catch {
+    $("toast").textContent = "That didn’t send. Copy my address and write to me directly, your text is still here.";
+  } finally {
+    $("send").disabled = false;
+  }
 });
+
 $("copy").addEventListener("click", async () => {
   try { await navigator.clipboard.writeText(EMAIL); $("toast").textContent = "Email address copied."; }
-  catch { $("toast").textContent = "Couldn’t copy automatically. My address is " + EMAIL + "."; }
+  catch { $("toast").textContent = "Couldn’t copy it. My address is " + EMAIL; }
 });
 
-/* theme */
-const root = document.documentElement;
-try { const t = localStorage.getItem("theme"); if (t) root.dataset.theme = t; } catch {}
-$("theme").addEventListener("click", () => {
-  const dark = (root.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")) === "dark";
-  root.dataset.theme = dark ? "light" : "dark";
-  try { localStorage.setItem("theme", root.dataset.theme); } catch {}
-});
-$("yr").textContent = new Date().getFullYear();
+$("year").textContent = new Date().getFullYear();
