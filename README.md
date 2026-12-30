@@ -1,4 +1,4 @@
-# Redkin
+# Michael Redkin
 
 Web design and development. This is the site itself.
 

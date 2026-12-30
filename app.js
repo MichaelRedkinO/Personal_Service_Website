@@ -37,46 +37,7 @@ function night() {
 addEventListener("load", () => (window.requestIdleCallback || setTimeout)(night));
 new IntersectionObserver(([e]) => $("header").classList.toggle("solid", !e.isIntersecting), { rootMargin: "-80px 0px 0px 0px" }).observe($("say"));
 
-/* 2. Before and after: one slider per business, the names above work as tabs. */
-const cases = [...document.querySelectorAll(".case")];
-for (const box of document.querySelectorAll(".ba")) {
-  const range = box.querySelector("input");
-  const move = () => box.style.setProperty("--pos", range.value + "%");
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) range.value = 50;
-  range.addEventListener("input", () => { box.classList.add("held"); move(); });
-  move();
-}
-// The light wipes across once when a pair first comes into view.
-const wipe = new IntersectionObserver(list => list.forEach(e => { if (e.isIntersecting) { e.target.classList.add("seen"); wipe.unobserve(e.target); } }), { threshold: 0.35 });
-document.querySelectorAll(".ba").forEach(b => wipe.observe(b));
-
-const show = id => cases.forEach(c => {
-  c.hidden = c.id !== id;
-  const tab = $("tab-" + c.id);
-  tab.setAttribute("aria-selected", c.id === id);
-  tab.tabIndex = c.id === id ? 0 : -1;
-});
-$("tabs").setAttribute("role", "tablist");
-$("tabs").setAttribute("aria-label", "Choose a business");
-$("tabs").append(...cases.map(c => {
-  c.setAttribute("role", "tabpanel");
-  c.setAttribute("aria-labelledby", "tab-" + c.id);
-  const tab = make("button", { type: "button", id: "tab-" + c.id, textContent: c.id[0].toUpperCase() + c.id.slice(1) });
-  tab.setAttribute("role", "tab");
-  tab.setAttribute("aria-controls", c.id);
-  tab.addEventListener("click", () => show(c.id));
-  return tab;
-}));
-$("tabs").addEventListener("keydown", e => {
-  const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
-  if (!step) return;
-  const tabs = [...$("tabs").children], next = tabs[(tabs.indexOf(document.activeElement) + step + tabs.length) % tabs.length];
-  next.click(); next.focus();
-});
-$("tabs").hidden = false;
-show(cases[0].id);
-
-/* 3. Prices */
+/* 2. Prices */
 $("services").append(...SERVICES.map(s => make("label", { className: "service" },
   make("input", { type: "checkbox", value: s.id }),
   make("b", { textContent: s.name }),
@@ -97,7 +58,7 @@ $("services").addEventListener("change", () => {
   $("summary-list").replaceChildren(...(picked().length ? [make("li", { textContent: picked().map(s => s.name).join(", ") + ` (${totalText()})` })] : []));
 });
 
-/* 4. Availability. One small request, no Google code on the page. */
+/* 3. Availability. One small request, no Google code on the page. */
 let days = {};
 function drawDays() {
   renderCalendar($("months"), days);
@@ -118,7 +79,7 @@ async function loadDays() {
 drawDays();
 loadDays();
 
-/* 5. Enquiry */
+/* 4. Enquiry */
 $("mail").textContent = EMAIL;
 $("mail").href = "mailto:" + EMAIL;
 if (FORM_KEY) {
