@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://michael-calendar-a5d69-default-rtdb.europe-west1.firebasedatabase.app https://api.web3forms.com; base-uri 'none'; form-action 'self'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>Redkin | Web design and development</title>
+  <title>Michael Redkin | Web design and development</title>
   <meta name="description" content="Websites designed, written, built and launched for one fixed price. See two projects before and after.">
   <link rel="canonical" href="https://michaelredkino.github.io/Personal_Service_Website/">
   <meta property="og:type" content="website">
@@ -24,7 +24,7 @@
   {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
-    "name": "Redkin",
+    "name": "Michael Redkin",
     "description": "Web design and development",
     "url": "https://michaelredkino.github.io/Personal_Service_Website/",
     "image": "https://michaelredkino.github.io/Personal_Service_Website/images/share.png",
@@ -37,7 +37,7 @@
 <a class="skip" href="#main">Skip to content</a>
 
 <header id="header">
-  <a class="name" href="#main">Redkin</a>
+  <a class="name" href="#main">Michael Redkin</a>
   <nav aria-label="Main"><a href="#work">Work</a><a href="#prices">Prices</a><a href="#dates">Dates</a><a class="key" href="#contact">Contact</a></nav>
 </header>
 
@@ -60,47 +60,42 @@
     <div class="wrap foot"><span id="status">Open for new projects</span><button id="pause" type="button" aria-pressed="false" hidden>Stop the rain</button></div>
   </section>
 
-  <!-- 2. Before and after -->
+  <!-- 2. Before and after: both versions side by side, nothing to wait for or drag -->
   <section id="work" class="block">
     <div class="wrap">
       <h2>Before and after</h2>
-      <p class="lead">Two concept projects. The businesses are invented, the new sites are real, so drag the line and then open them.</p>
-      <div class="tabs" id="tabs" hidden></div>
-      <div class="case" id="electrician">
-        <div class="ba">
-          <img src="images/electrician-after.webp" width="1440" height="900" alt="After: two brass switches in window light, the headline “The switch works. The light doesn’t.” and a large call button." loading="lazy">
-          <span class="tag r" aria-hidden="true">After</span>
-          <div class="old"><img src="images/electrician-before.webp" width="1440" height="900" alt="Before: a grey and blue page from 2013 with ten menu links, long paragraphs and no phone number." loading="lazy"><span class="tag l" aria-hidden="true">Before</span></div>
-          <i class="edge"></i>
-          <input type="range" min="0" max="100" value="3" step="0.1" aria-label="Hale &amp; Torrin, electricians: slide between the old website and the new one">
-        </div>
-        <div class="notes">
-          <h3>Hale &amp; Torrin, electricians</h3>
-          <p><b>Before.</b> The phone number is two clicks away, behind a form that promises a reply “in due course”.</p>
-          <p><b>After.</b> The number is the biggest button on the page, and prices are one scroll down.</p>
-          <a class="btn" href="examples/electrician/index.html">Open the new site</a>
-        </div>
-      </div>
-      <div class="case" id="guesthouse">
-        <div class="ba">
-          <img src="images/guesthouse-after.webp" width="1440" height="900" alt="After: a window with linen curtains facing the sea, the headline “All nine look at the sea.” and a date picker." loading="lazy">
-          <span class="tag r" aria-hidden="true">After</span>
-          <div class="old"><img src="images/guesthouse-before.webp" width="1440" height="900" alt="Before: a cream page on a patterned background with bevelled buttons and a visitor counter." loading="lazy"><span class="tag l" aria-hidden="true">Before</span></div>
-          <i class="edge"></i>
-          <input type="range" min="0" max="100" value="3" step="0.1" aria-label="Nine Windows, guesthouse: slide between the old website and the new one">
-        </div>
-        <div class="notes">
-          <h3>Nine Windows, guesthouse</h3>
-          <p><b>Before.</b> To check a date you print a form, fill it in and post it with a deposit.</p>
-          <p><b>After.</b> You pick your dates on the first screen, next to the view you’re paying for.</p>
-          <a class="btn" href="examples/guesthouse/index.html">Open the new site</a>
-        </div>
-      </div>
+      <p class="lead">Two concept projects. The businesses are invented, the new sites are real, so open them.</p>
+      <article class="pair" id="electrician">
+        <h3>Hale &amp; Torrin, electricians</h3>
+        <figure class="was">
+          <p class="label">Before</p>
+          <div class="shot"><img src="images/electrician-before.webp" width="1440" height="900" alt="The old site: a grey and blue page from 2013 with ten menu links, long paragraphs and no phone number." loading="lazy"><span class="mark" aria-hidden="true"><b>Phone number hidden here</b></span></div>
+          <figcaption>The phone number is two clicks away, behind a form that promises a reply “in due course”.</figcaption>
+        </figure>
+        <figure class="now">
+          <p class="label">After</p>
+          <a class="shot" href="examples/electrician/index.html"><img src="images/electrician-after.webp" width="1440" height="900" alt="The new site: two brass switches in window light, the headline “The switch works. The light doesn’t.” and a large call button." loading="lazy"><span class="mark" aria-hidden="true"><b>One tap to call</b></span></a>
+          <figcaption><p>The number is the biggest button on the page, and prices are one scroll down.</p><a class="btn" href="examples/electrician/index.html">Open the new site</a></figcaption>
+        </figure>
+      </article>
+      <article class="pair" id="guesthouse">
+        <h3>Nine Windows, guesthouse</h3>
+        <figure class="was">
+          <p class="label">Before</p>
+          <div class="shot"><img src="images/guesthouse-before.webp" width="1440" height="900" alt="The old site: a cream page on a patterned background with bevelled buttons and a visitor counter." loading="lazy"><span class="mark" aria-hidden="true"><b>Print it and post it</b></span></div>
+          <figcaption>To check a date you print a form, fill it in and post it with a deposit.</figcaption>
+        </figure>
+        <figure class="now">
+          <p class="label">After</p>
+          <a class="shot" href="examples/guesthouse/index.html"><img src="images/guesthouse-after.webp" width="1440" height="900" alt="The new site: a window with linen curtains facing the sea, the headline “All nine look at the sea.” and a date picker." loading="lazy"><span class="mark" aria-hidden="true"><b>Pick your dates</b></span></a>
+          <figcaption><p>You pick your dates on the first screen, next to the view you’re paying for.</p><a class="btn" href="examples/guesthouse/index.html">Open the new site</a></figcaption>
+        </figure>
+      </article>
     </div>
   </section>
 
   <!-- 3. Prices -->
-  <section id="prices" class="bold"><div class="wrap">
+  <section id="prices" class="panel"><div class="wrap">
     <h2>What it costs</h2>
     <p class="lead">Tick what you need. These are starting points, and you get one fixed price in writing before work starts.</p>
     <div id="services"></div>
@@ -157,6 +152,6 @@
   </section>
 </main>
 
-<footer><div class="wrap"><p>© <span id="year">2026</span> Redkin, Sligo, Ireland</p><p><a href="terms.html">Terms</a> <a href="privacy.html">Privacy</a></p></div></footer>
+<footer><div class="wrap"><p>© <span id="year">2026</span> Michael Redkin, Sligo, Ireland</p><p><a href="terms.html">Terms</a> <a href="privacy.html">Privacy</a></p></div></footer>
 </body>
 </html>
